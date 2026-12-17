@@ -1,0 +1,14 @@
+[Unit]
+Description=Transcend ESD400 One Touch Backup Button Poller
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/esd400-button /etc/esd400-button/on-press.sh
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
