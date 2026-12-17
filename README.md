@@ -1,8 +1,16 @@
 # Transcend ESD400 Backup Button Handler
 
-Lightweight C utility for Linux that intercepts the physical **"One Touch Auto-Backup"** button press on the **Transcend ESD400** external SSD via `libusb` and triggers a custom user script.
+Lightweight C daemon/utility for Linux that monitors the physical **"One Touch Auto-Backup"** button (`174c:07d1`) on the **Transcend ESD400** external SSD via `libusb` and runs a custom script in the background when pressed.
 
 Tested on **Ubuntu 24.04 (riscv64)**, compatible with standard Linux architectures (`x86_64`, `arm64`, `riscv64`).
+
+## Repository Contents
+
+* `esd400-button.c` — main USB button polling utility
+* `esd400-button.service` — `systemd` service unit
+* `99-esd400.rules` — `udev` rule for USB device permissions
+* `on-press.sh` — example user script executed on button press
+* `Makefile` — build and installation script
 
 ## Dependencies
 
@@ -18,7 +26,7 @@ sudo apt install build-essential libusb-1.0-0-dev pkg-config
 
 ## Build & Install
 
-1. Clone or download this repository:
+1. Clone this repository:
    ```bash
    git clone https://github.com
    cd transcend-esd400-button
@@ -29,20 +37,31 @@ sudo apt install build-essential libusb-1.0-0-dev pkg-config
    make
    ```
 
-3. *(Optional)* Install system-wide to `/usr/local/bin`:
+3. Install the binary, `udev` rule, `systemd` unit, and default script:
    ```bash
    sudo make install
    ```
 
-## Usage
+## Configuration & Usage
 
-Run the utility (requires root privileges or a configured `udev` rule to access the USB device):
+1. Edit `/etc/esd400-button/on-press.sh` to add your backup commands (e.g., `rsync` or custom scripts).
+2. Enable and start the background service:
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now esd400-button.service
+   ```
+3. Check service status or logs:
+   ```bash
+   sudo systemctl status esd400-button.service
+   cat /var/log/esd400-button.log
+   ```
+
+## Uninstall
 
 ```bash
-sudo ./esd400-button /path/to/your/backup-script.sh
+sudo systemctl disable --now esd400-button.service
+sudo make uninstall
 ```
-
-*(Note: Update the command-line arguments above if your binary accepts parameters differently).*
 
 ## License
 
