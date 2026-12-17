@@ -11,7 +11,7 @@
 #include <signal.h>
 #include <time.h>
 #include <sys/wait.h>
-#include <libusb-1.0/libusb.h>
+#include <libusb.h>
 
 #define VENDOR_ID       0x174c
 #define PRODUCT_ID      0x07d1
@@ -30,7 +30,7 @@ static volatile sig_atomic_t g_stop = 0;
 static void sig_handler(int sig) {
     (void) sig;
     
-	g_stop = 1;
+    g_stop = 1;
 }
 
 static void log_msg(const char *msg) {
