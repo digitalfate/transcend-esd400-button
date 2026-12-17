@@ -23,6 +23,19 @@ On Ubuntu / Debian, install them with:
 sudo apt update
 sudo apt install build-essential libusb-1.0-0-dev pkg-config
 ```
+## Protocol Details
+
+The utility polls the button state via a USB control transfer to **EP0** (`174c:07d1`, ASMedia USB-SATA bridge):
+
+* `bmRequestType`: `0x80` (`0xC0` also works)
+* `bRequest`: `0x06` (`GET_DESCRIPTOR`)
+* `wValue`: `0x03FF`
+* `wIndex`: `0x0001`
+* `wLength`: `16`
+
+**Response payload:**
+* `55 55 ...` — button released
+* `AA AA ...` — button pressed
 
 ## Build & Install
 
