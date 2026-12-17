@@ -28,7 +28,7 @@ sudo apt install build-essential libusb-1.0-0-dev pkg-config
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/digitalfate/transcend-esd400-button
    cd transcend-esd400-button
    ```
 
